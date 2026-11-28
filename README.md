@@ -9,21 +9,23 @@ Product option labels support capacity, clothing size, colour, pack count or wei
 
 ## Projects
 - GitHub: https://github.com/folusemporiumltd/folus-emporium-stores
-- Supabase: vzrgjwhkeezojkgxpirn
-- Expected site URL: https://folus-emporium-stores-online.vercel.app (set NEXT_PUBLIC_SITE_URL to the actual domain)
+- Supabase Stores database: vzrgjwhkeezojkgxpirn
+- Supabase Auth identity project: boaaiskncrfmaismhqno
+- Expected site URL: https://folus-emporium-stores-online.vercel.app
 
 ## Setup
 1. Import this repository into Vercel with the Next.js framework.
-2. Configure variables from .env.example. Public Supabase values default to this store's project.
-3. Set SUPABASE_SERVICE_ROLE_KEY from the NEW Supabase project. Keep it server-side.
-4. Start with Paystack test credentials. Configure its webhook at /api/paystack/webhook.
-5. Set BREVO_API_KEY and verified sender addresses. Use a dedicated Brevo list and store-specific welcome template IDs. No old list or template is used by default.
-6. Set the Supabase Auth Site URL to the deployed store and allow its /auth/callback and /auth/reset-callback URLs.
-7. Register the store owner's account, then grant that verified account the admin role through Supabase. No admin or customer account is copied.
-8. Add products, real prices and stock in /admin/products.
-9. Test registration, password recovery, checkout, payment confirmation, review moderation and email delivery before accepting live orders.
+2. Configure variables from .env.example.
+3. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the Stores project's API URL and publishable key.
+4. Create a new Supabase secret API key for the Stores project in Supabase Dashboard > Settings > API Keys. Set it in Vercel as SUPABASE_SECRET_KEY for Production, Preview and Development as required. This key must remain server-side; never prefix it with NEXT_PUBLIC_.
+5. Start with Paystack test credentials. Configure its webhook at /api/paystack/webhook.
+6. Set BREVO_API_KEY and verified sender addresses. Use a dedicated Brevo list and store-specific welcome template IDs. No old list or template is used by default.
+7. Set the Supabase Auth Site URL to the deployed store and allow its /auth/callback and /auth/reset-callback URLs on the identity project.
+8. Register the store owner's account, then grant that verified account the admin role through Supabase. No admin or customer account is copied.
+9. Add products, real prices and stock in /admin/products.
+10. Test registration, password recovery, checkout, payment confirmation, review moderation and email delivery before accepting live orders.
 
-The schema and category migrations are already applied to the new Supabase project. They contain structure and store content only; customer records, orders, credentials, coupons and subscriber lists were not copied.
+The schema and category migrations are already applied to the Stores project. They contain structure and store content only; customer records, orders, credentials, coupons and subscriber lists were not copied.
 
 Optional integrations use OPENAI_API_KEY, OPENAI_AGENT_MODEL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_ACCOUNTS_DOMAIN and NEXT_PUBLIC_GA_MEASUREMENT_ID. Connect them separately for this store.
 
