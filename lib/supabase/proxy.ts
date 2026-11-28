@@ -43,6 +43,9 @@ export async function updateSession(request: NextRequest) {
   }
   const publicRoute =
     pathname === '/' ||
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/auth') ||
     pathname.startsWith('/reset-password') ||
