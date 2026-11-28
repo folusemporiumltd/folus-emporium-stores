@@ -5,10 +5,10 @@ import { loadOrderForEmail, sendOrderEmail } from '@/lib/order-email'
 export async function GET(request: Request) {
   const reference = new URL(request.url).searchParams.get('reference')
   const secretKey = process.env.PAYSTACK_SECRET_KEY
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const serviceRoleKey = process.env.SUPABASE_SECRET_KEY
   if (!reference) return NextResponse.json({ error: 'Missing payment reference.' }, { status: 400 })
   if (!secretKey) return NextResponse.json({ error: 'Paystack is not configured on the server.' }, { status: 500 })
-  if (!serviceRoleKey) return NextResponse.json({ error: 'Payment was received, but secure order confirmation is not configured. Add SUPABASE_SERVICE_ROLE_KEY to the Production environment and redeploy.' }, { status: 500 })
+  if (!serviceRoleKey) return NextResponse.json({ error: 'Payment was received, but secure order confirmation is not configured. Configure SUPABASE_SECRET_KEY for the Stores project in Vercel and redeploy.' }, { status: 500 })
 
   try {
     const response = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, { headers: { Authorization: `Bearer ${secretKey}` }, cache: 'no-store' })
