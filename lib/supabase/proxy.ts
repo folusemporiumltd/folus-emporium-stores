@@ -68,6 +68,7 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith('/p/') ||
     pathname.startsWith('/payment/callback') ||
     pathname.startsWith('/api/folus-va') ||
+    pathname === '/api/paystack/verify' ||
     pathname === '/api/paystack/webhook' ||
     pathname === '/api/store/health' ||
     pathname === '/api/newsletter/subscribe' ||
