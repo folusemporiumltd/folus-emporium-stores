@@ -8,57 +8,12 @@ import FeaturedProductCarousel from '@/components/featured-product-carousel'
 
 export const metadata: Metadata = {
   title: 'Folus Emporium Stores | Curated Products for Everyday Living',
-  description: 'Shop kitchen and home appliances, gifts, food and beverages, personal care, beauty and fashion at Folus Emporium Stores.',
+  description: 'Shop kitchen and home appliances, gifts, personal care, beauty and fashion at Folus Emporium Stores.',
   alternates: { canonical: '/' },
 }
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
-
-const categories = [
-  [
-    "🍳",
-    "Kitchen Appliances",
-    "kitchen-appliances",
-    "Practical appliances for preparing and enjoying meals."
-  ],
-  [
-    "🎁",
-    "Souvenirs & Gifts",
-    "souvenirs-gifts",
-    "Thoughtful gifts and keepsakes for special occasions."
-  ],
-  [
-    "🥤",
-    "Food & Beverages",
-    "food-beverages",
-    "Food, drinks and pantry favourites for everyday living."
-  ],
-  [
-    "🧼",
-    "Hygiene & Personal Care",
-    "hygiene-personal-care",
-    "Everyday essentials for personal and household care."
-  ],
-  [
-    "✨",
-    "Health & Beauty",
-    "health-beauty",
-    "Beauty and self-care products for your daily routine."
-  ],
-  [
-    "👗",
-    "Fashion, Accessories & Apparel",
-    "fashion-accessories-apparel",
-    "Clothing and accessories for your personal style."
-  ],
-  [
-    "🏠",
-    "Home Appliances",
-    "home-appliances",
-    "Useful appliances for a comfortable, well-equipped home."
-  ]
-]
 
 const promises = [
   { title: 'CHOICE', description: 'Useful products for your home, style and celebrations.', icon: 'leaf' },
@@ -112,10 +67,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   for (const variant of variants ?? []) { const existing = defaultVariantByProduct.get(variant.product_id); if (!existing || variant.size_grams === products?.find(p => p.id === variant.product_id)?.default_size_grams) defaultVariantByProduct.set(variant.product_id, variant) }
   return <main>
     <StorefrontHeader config={storefrontConfig} categories={headerCategories ?? []}/>
-    <section className="hero"><div className="container hero-grid"><div><div className="eyebrow">Welcome to Folus Emporium Stores</div><h1>Everyday essentials.<br/><em>Exceptional choices.</em></h1><p>Shop appliances, gifts, food, personal care, beauty and fashion—all in one place, selected to make everyday living simpler.</p><div className="hero-actions"><Link className="btn btn-primary" href="/shop">Explore the Collection</Link><a className="btn btn-outline" href="https://wa.me/2349168157255">Chat on WhatsApp</a></div></div><div className="hero-card"><div className="quote"><div className="eyebrow">Our promise</div><strong>Thoughtful choices. Dependable quality. Personal service.</strong><p>From home essentials to thoughtful gifts, we select products with care and help you find the right choice for your needs.</p></div></div></div></section>
+    <section className="hero"><div className="container hero-grid"><div><div className="eyebrow">Welcome to Folus Emporium Stores</div><h1>Everyday essentials.<br/><em>Exceptional choices.</em></h1><p>Shop appliances, gifts, personal care, beauty and fashion—all in one place, selected to make everyday living simpler.</p><div className="hero-actions"><Link className="btn btn-primary" href="/shop">Explore the Collection</Link><a className="btn btn-outline" href="https://wa.me/2349168157255">Chat on WhatsApp</a></div></div><div className="hero-card"><div className="quote"><div className="eyebrow">Our promise</div><strong>Thoughtful choices. Dependable quality. Personal service.</strong><p>From home essentials to thoughtful gifts, we select products with care and help you find the right choice for your needs.</p></div></div></div></section>
     <section className="section home-featured-section"><div className="container"><div className="section-head"><div><div className="eyebrow">Featured</div><h2>Our product collection</h2></div><Link className="btn btn-outline" href="/shop">View all products</Link></div>{products?.length ? <FeaturedProductCarousel>{products.map((p) => { const variant = defaultVariantByProduct.get(p.id); return <article className="product-card" key={p.id}><Link href={`/shop/${p.slug}`} aria-label={`View ${p.name}`}><div className="product-image">{p.image_url ? <img src={p.image_url} alt={p.name} style={{width:'100%',height:'100%',objectFit:'contain'}}/> : <span>{p.name}</span>}</div></Link><div className="product-body"><span className="status">{p.featured ? 'Featured' : 'Folus collection'} · {variant?.size_label ?? 'Standard'}</span><h3><Link href={`/shop/${p.slug}`}>{p.name}</Link></h3><p>{p.description}</p><strong>{variant && Number(variant.price) > 0 ? `₦${Number(variant.price).toLocaleString('en-NG')}` : Number(p.price) > 0 ? `₦${Number(p.price).toLocaleString('en-NG')}` : 'Price to be updated'}</strong><ProductCardActions product={p} variant={variant}/></div></article> })}</FeaturedProductCarousel> : <div className="empty"><h3>Our collection is being prepared.</h3><p>Product catalogue setup is underway. Check the Shop page as we continue adding the collection.</p><Link className="btn btn-primary" href="/shop">Visit Shop</Link></div>}</div></section>
     <div className="container home-section-divider" aria-hidden="true"/>
-    <section id="categories" className="section home-category-section"><div className="container"><div className="section-head"><div><div className="eyebrow">Explore</div><h2>Shop by category</h2></div><p>Explore seven collections for your home, personal style, celebrations and everyday needs.</p></div><div className="categories">{categories.map(([icon,title,slug,desc]) => <Link className="category" href={`/shop?category=${slug}`} key={title}><div className="icon">{icon}</div><h3>{title}</h3><p>{desc}</p></Link>)}</div></div></section>
+    <section id="categories" className="section home-category-section"><div className="container"><div className="section-head"><div><div className="eyebrow">Explore</div><h2>Shop by category</h2></div><p>Explore our collections for your home, personal style, celebrations and everyday needs.</p></div><div className="categories">{(headerCategories ?? []).map(({name,slug}) => <Link className="category" href={`/shop?category=${slug}`} key={slug}><div className="icon">✦</div><h3>{name}</h3><p>Explore our {name.toLowerCase()} collection.</p></Link>)}</div></div></section>
     <section className="section promise"><div className="container"><div className="section-head"><div><div className="eyebrow">Why Folus Emporium Stores</div><h2 style={{color:'#fff'}}>Curated with intention.</h2></div></div><div className="promise-grid">{promises.map((promise) => <div className="promise-card" key={promise.title}><div className="promise-icon"><PromiseIcon type={promise.icon} /></div><b>{promise.title}</b><p>{promise.description}</p></div>)}</div></div></section>
     <section className="cta"><div className="container"><div className="cta-box"><div><div className="eyebrow">For homes & businesses</div><h2>Find something for every part of your day.</h2></div><Link className="btn btn-primary" href="/shop">Start Shopping</Link></div></div></section>
     
