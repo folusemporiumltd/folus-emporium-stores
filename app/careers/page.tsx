@@ -4,7 +4,7 @@ import { createCatalogueClient } from '@/lib/supabase/server'
 
 export const dynamic='force-dynamic'
 export const revalidate=0
-export const metadata: Metadata={title:'Careers | Folus Emporium Stores',description:'Explore career opportunities and learn what it means to work with Folus Emporium Stores.'}
+export const metadata: Metadata={title:'Careers | Folus Emporium Stores',description:'Explore career opportunities and learn what it means to work with Folus Emporium Stores.',alternates:{canonical:'/careers'}}
 
 const qualities=[
  ['Ownership','We value people who take responsibility, communicate clearly and follow work through to completion.'],
