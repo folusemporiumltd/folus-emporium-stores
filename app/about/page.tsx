@@ -4,7 +4,7 @@ import { createCatalogueClient } from '@/lib/supabase/server'
 
 export const dynamic='force-dynamic'
 export const revalidate=0
-export const metadata: Metadata={title:'About Us | Folus Emporium Stores',description:'Learn about Folus Emporium Stores, our purpose, values, story and commitment to quality food products and thoughtful everyday living.'}
+export const metadata: Metadata={title:'About Us | Folus Emporium Stores',description:'Learn about Folus Emporium Stores, our purpose, values, story and commitment to quality food products and thoughtful everyday living.',alternates:{canonical:'/about'}}
 
 const values=[
  ['Quality','We pay attention to sourcing, processing, packaging and presentation so every product reflects the standard we want customers to trust.'],
