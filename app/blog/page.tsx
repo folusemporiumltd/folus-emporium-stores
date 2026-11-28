@@ -4,7 +4,7 @@ import { createCatalogueClient } from '@/lib/supabase/server'
 
 export const dynamic='force-dynamic'
 export const revalidate=0
-export const metadata: Metadata={title:'Blog | Folus Emporium Stores',description:'Food tips, product education, processing insights and practical kitchen ideas from Folus Emporium Stores.'}
+export const metadata: Metadata={title:'Blog | Folus Emporium Stores',description:'Food tips, product education, processing insights and practical kitchen ideas from Folus Emporium Stores.',alternates:{canonical:'/blog'}}
 
 const fallback=[
  {id:'processing',category:'Food Education',title:'Why proper food processing matters',slug:'why-proper-food-processing-matters',excerpt:'Good processing is about more than appearance. It supports consistency, cleanliness, shelf stability and a better customer experience.',content:'Food processing affects more than convenience. Careful handling, cleaning, drying, milling and packaging can influence product consistency, hygiene, storage behaviour and the final experience customers have in the kitchen.\n\nAt Folus Emporium Stores, our goal is to keep improving these steps so products are practical to use, clearly presented and handled with care from sourcing through packaging.',published_at:'2026-09-01'},
