@@ -1,6 +1,5 @@
 'use server'
 
-import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient, createCatalogueClient } from '@/lib/supabase/server'
@@ -9,14 +8,6 @@ const PUBLIC_SITE_URL = 'https://folusemporium.com'
 
 function safeNext(value: string) {
   return value.startsWith('/') && !value.startsWith('//') ? value : '/account'
-}
-
-function getPublicOrigin(host: string | null, protocol: string) {
-  const forwardedHost = host?.split(',')[0]?.trim()
-  if (forwardedHost && !forwardedHost.startsWith('localhost:') && forwardedHost !== 'localhost') {
-    return `${protocol === 'https' ? 'https' : 'http'}://${forwardedHost}`
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || PUBLIC_SITE_URL
 }
 
 async function sendCustomerWelcomeEmail(email: string) {
