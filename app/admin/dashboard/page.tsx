@@ -21,7 +21,7 @@ export default async function StoreDashboard({ searchParams }: { searchParams: P
     store.from('categories').select('id', { count: 'exact', head: true }),
   ])
   let orderCount: number | null = null
-  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (process.env.SUPABASE_SECRET_KEY) {
     const { count, error: ordersError } = await createStoreAdminClient().from('orders').select('id', { count: 'exact', head: true })
     if (!ordersError) orderCount = count
   }
@@ -32,14 +32,14 @@ export default async function StoreDashboard({ searchParams }: { searchParams: P
     <section className="section"><div className="container" style={{maxWidth:1050}}>
       <div className="eyebrow">Store administration</div><h1>Folus Emporium Stores dashboard</h1>
       <p className="muted">Signed in as {user.email}. Your login is shared with Folus Emporium; this dashboard uses the separate Stores catalogue.</p>
-      {params.error === 'store_configuration' && <p role="alert">The Store product manager cannot connect to its database. Configure the Stores project's SUPABASE_SERVICE_ROLE_KEY in Vercel.</p>}
+      {params.error === 'store_configuration' && <p role="alert">The Store product manager cannot connect to its database. Configure the Stores project's SUPABASE_SECRET_KEY in Vercel.</p>}
       <div className="admin-dashboard-stats" style={{marginTop:28}}>
         <article className="admin-dashboard-stat"><span>Store products</span><strong>{products.error?'—':products.count??0}</strong><p>In the Stores database</p></article>
         <article className="admin-dashboard-stat"><span>Store categories</span><strong>{categories.error?'—':categories.count??0}</strong><p>In the Stores database</p></article>
         <article className="admin-dashboard-stat"><span>Store orders</span><strong>{orderCount??'—'}</strong><p>In the Stores database</p></article>
       </div>
       {(products.error||categories.error)&&<p role="alert">Store catalogue totals are temporarily unavailable.</p>}
-      {orderCount === null && <p role="alert">Store administration cannot connect to private Store records. Check that SUPABASE_SERVICE_ROLE_KEY in this Vercel project belongs to the Folus Emporium Stores Supabase project.</p>}
+      {orderCount === null && <p role="alert">Store administration cannot connect to private Store records. Check that SUPABASE_SECRET_KEY in the Stores Vercel project belongs to the Folus Emporium Stores Supabase project.</p>}
       <section className="admin-dashboard-panel" style={{marginTop:28}}><h2>Manage this store</h2><p className="muted">Manage Folus Emporium Stores records separately from the main website.</p><div style={{display:'flex',gap:12,flexWrap:'wrap'}}><Link className="btn btn-primary" href="/admin/products">Store products</Link><Link className="btn btn-outline" href="/admin/orders">Store orders</Link><Link className="btn btn-outline" href="/admin/inventory">Inventory</Link><Link className="btn btn-outline" href="/admin/coupons">Store coupons</Link><Link className="btn btn-outline" href="/admin/reviews">Store reviews</Link><Link className="btn btn-outline" href="/admin/reports">Reports</Link><Link className="btn btn-outline" href="/admin/customers">Store customers</Link><Link className="btn btn-outline" href="/admin/storefront">Storefront</Link><Link className="btn btn-outline" href="/admin/company">Store content</Link></div></section>
     </div></section>
   </main>
