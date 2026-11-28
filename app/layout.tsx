@@ -22,7 +22,6 @@ export const metadata:Metadata={
   title:{default:seoTitle,template:'%s | Folus Emporium Stores'},
   description:seoDescription,
   keywords:['Folus Emporium Stores','kitchen appliances','souvenirs and gifts','food and beverages','personal care','beauty','fashion','home appliances'],
-  alternates:{canonical:'/'},
   openGraph:{type:'website',url:site,siteName:'Folus Emporium Stores',title:seoTitle,description:seoDescription,images:['/folus-emporium-circular-logo.png']},
   twitter:{card:'summary_large_image',title:seoTitle,description:seoDescription,images:['/folus-emporium-circular-logo.png']},
   robots:{index:true,follow:true},

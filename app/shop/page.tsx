@@ -14,7 +14,7 @@ type Params = { category?:string; search?:string; sort?:string; min?:string; max
 export async function generateMetadata({searchParams}:{searchParams:Promise<Params>}) {
  const params = await searchParams
  const isNew = params.new === 'true' || params.new === '1'
- return { title: isNew ? 'New Arrivals | Folus Emporium Stores' : 'Shop | Folus Emporium Stores', description: isNew ? 'Discover the latest additions to the Folus Emporium Stores collection. Browse products added in the last 30 days.' : 'Shop the Folus Emporium Stores collection by category, size and price.' }
+ return { title: isNew ? 'New Arrivals | Folus Emporium Stores' : 'Shop | Folus Emporium Stores', description: isNew ? 'Discover the latest additions to the Folus Emporium Stores collection. Browse products added in the last 30 days.' : 'Shop the Folus Emporium Stores collection by category, size and price.', alternates: { canonical: '/shop' } }
 }
 
 export default async function ShopPage({searchParams}:{searchParams:Promise<Params>}) {

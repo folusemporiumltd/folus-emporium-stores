@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient, createCatalogueClient } from '@/lib/supabase/server'
 import ProductCardActions from '@/components/product-card-actions'
 import { StorefrontHeader } from '@/components/storefront-ui'
 import FeaturedProductCarousel from '@/components/featured-product-carousel'
+
+export const metadata: Metadata = {
+  title: 'Folus Emporium Stores | Curated Products for Everyday Living',
+  description: 'Shop kitchen and home appliances, gifts, food and beverages, personal care, beauty and fashion at Folus Emporium Stores.',
+  alternates: { canonical: '/' },
+}
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

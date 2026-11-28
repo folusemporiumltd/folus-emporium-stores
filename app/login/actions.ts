@@ -1,22 +1,13 @@
 'use server'
 
-import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient, createCatalogueClient } from '@/lib/supabase/server'
 
-const PUBLIC_SITE_URL = 'https://folus-emporium-stores-online.vercel.app'
+const PUBLIC_SITE_URL = 'https://folusemporium.com'
 
 function safeNext(value: string) {
   return value.startsWith('/') && !value.startsWith('//') ? value : '/account'
-}
-
-function getPublicOrigin(host: string | null, protocol: string) {
-  const forwardedHost = host?.split(',')[0]?.trim()
-  if (forwardedHost && !forwardedHost.startsWith('localhost:') && forwardedHost !== 'localhost') {
-    return `${protocol === 'https' ? 'https' : 'http'}://${forwardedHost}`
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || PUBLIC_SITE_URL
 }
 
 async function sendCustomerWelcomeEmail(email: string) {
@@ -80,10 +71,7 @@ export async function signup(formData: FormData) {
   const state = String(formData.get('state') ?? '').trim()
   const newsletterConsent = formData.get('newsletter_consent') === 'on'
   const next = safeNext(String(formData.get('next') ?? '/account'))
-  const requestHeaders = await headers()
-  const host = requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host')
-  const protocol = requestHeaders.get('x-forwarded-proto') ?? 'https'
-  const origin = getPublicOrigin(host, protocol)
+  const origin = (process.env.NEXT_PUBLIC_SITE_URL || PUBLIC_SITE_URL).replace(/\/$/, '')
   const confirmationUrl = `${origin}/auth/callback?next=${encodeURIComponent(next)}`
 
   const { data, error } = await supabase.auth.signUp({

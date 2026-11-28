@@ -58,7 +58,7 @@ export default function CheckoutPage(){
     if(!r.ok)throw new Error(d.error||'Unable to place your order.')
     clearCart();setPlaced({id:String(d.order?.id||''),total:Number(d.order?.total||total)});setLoading(false);return
    }
-   const r=await fetch('/api/paystack/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,reference,callback_url:`${window.location.origin}/payment/callback`})})
+   const r=await fetch('/api/paystack/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,reference})})
    const d=await r.json()
    if(!r.ok)throw new Error(d.error||'Unable to start payment.')
    window.location.href=d.authorization_url

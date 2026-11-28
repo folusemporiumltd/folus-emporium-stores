@@ -3,7 +3,8 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Folus Emporium Stores',
-  description: 'Terms governing orders, payments, delivery and use of the Folus Emporium Stores website.'
+  description: 'Terms governing orders, payments, delivery and use of the Folus Emporium Stores website.',
+  alternates: { canonical: '/terms-and-conditions' }
 }
 
 export default function TermsPage(){

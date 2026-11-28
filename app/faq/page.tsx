@@ -1,4 +1,7 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+
+export const metadata: Metadata = { title: 'FAQs | Folus Emporium Stores', description: 'Find answers about ordering, accounts, delivery, payments and customer support at Folus Emporium Stores.', alternates: { canonical: '/faq' } }
 
 const questions = [
   ['How do I place an order?', 'Browse the Shop, choose your preferred pack size and quantity, add it to your cart, then proceed to your cart and checkout.'],

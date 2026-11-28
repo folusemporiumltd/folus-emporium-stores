@@ -3,7 +3,8 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Folus Emporium Stores',
-  description: 'How Folus Emporium Stores collects, uses and protects customer information.'
+  description: 'How Folus Emporium Stores collects, uses and protects customer information.',
+  alternates: { canonical: '/privacy-policy' }
 }
 
 export default function PrivacyPolicyPage(){
