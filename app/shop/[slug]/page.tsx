@@ -5,6 +5,18 @@ import ProductVariantPicker from '@/components/product-variant-picker'
 import CartLink from '@/components/cart-link'
 import SocialShare from '@/components/social-share'
 
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
+ const {slug}=await params
+ const s=await createCatalogueClient()
+ const {data}=await s.rpc('get_public_product_detail',{p_slug:slug})
+ const product=(data as any)?.product
+ if(!product) return {title:'Product | Folus Emporium Stores',robots:{index:false,follow:true}}
+ const title=`${product.name} | Folus Emporium Stores`
+ const description=String(product.description||`Shop ${product.name} at Folus Emporium Stores.`).slice(0,160)
+ const canonical=`/shop/${encodeURIComponent(slug)}`
+ return {title,description,alternates:{canonical},openGraph:{type:'website',title,description,url:canonical,images:product.image_url?[product.image_url]:[]}}
+}
+
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
