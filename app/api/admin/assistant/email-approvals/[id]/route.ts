@@ -1,16 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { sendApprovedGmailEmail } from '@/lib/google-gmail'
 
 function validEmail(value:string){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
 
 export async function POST(request:NextRequest,{params}:{params:Promise<{id:string}>}){
-  const supabase=await createClient()
-  const {data:authData}=await supabase.auth.getUser()
+  const authClient=await createClient()
+  const {data:authData}=await authClient.auth.getUser()
   const user=authData.user
   if(!user)return NextResponse.json({error:'Please sign in as an administrator.'},{status:401})
-  const {data:isAdmin,error:adminError}=await supabase.rpc('get_my_admin_status')
+  const {data:isAdmin,error:adminError}=await authClient.rpc('get_my_admin_status')
   if(adminError||isAdmin!==true)return NextResponse.json({error:'Administrator access required.'},{status:403})
+  const supabase=createAdminClient()
 
   const {id}=await params
   let body:any={}
