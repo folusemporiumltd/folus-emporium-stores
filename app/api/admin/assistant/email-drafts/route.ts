@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { fetchGmailSnapshot } from '@/lib/google-gmail'
 
 function extractText(response:any){
@@ -10,12 +11,13 @@ function extractText(response:any){
 }
 
 export async function POST(request:Request){
-  const supabase=await createClient()
-  const {data:authData}=await supabase.auth.getUser()
+  const authClient=await createClient()
+  const {data:authData}=await authClient.auth.getUser()
   const user=authData.user
   if(!user)return NextResponse.json({error:'Please sign in as an administrator.'},{status:401})
-  const {data:isAdmin,error:adminError}=await supabase.rpc('get_my_admin_status')
+  const {data:isAdmin,error:adminError}=await authClient.rpc('get_my_admin_status')
   if(adminError||isAdmin!==true)return NextResponse.json({error:'Administrator access required.'},{status:403})
+  const supabase=createAdminClient()
 
   let body:any={}
   try{body=await request.json()}catch{return NextResponse.json({error:'Invalid request.'},{status:400})}
