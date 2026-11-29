@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { getZohoConnectionStatus } from '@/lib/zoho-crm'
 import { getGmailConnectionStatus } from '@/lib/google-gmail'
 import { getGoogleCalendarConnectionStatus } from '@/lib/google-calendar'
@@ -12,12 +13,12 @@ import '../dashboard/dashboard.css'
 import './assistant.css'
 
 async function requireAdmin(){
-  const supabase=await createClient()
-  const {data:authData}=await supabase.auth.getUser()
+  const authClient=await createClient()
+  const {data:authData}=await authClient.auth.getUser()
   if(!authData.user)redirect('/login?next=/admin/assistant&mode=signin')
-  const {data:isAdmin,error}=await supabase.rpc('get_my_admin_status')
+  const {data:isAdmin,error}=await authClient.rpc('get_my_admin_status')
   if(error||isAdmin!==true)redirect('/account?admin_error=access')
-  return {supabase,user:authData.user}
+  return {supabase:createAdminClient(),user:authData.user}
 }
 
 export default async function AIVirtualAssistantPage(){
