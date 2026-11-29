@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { fetchZohoCrmSnapshot } from '@/lib/zoho-crm'
 import { fetchGmailSnapshot } from '@/lib/google-gmail'
 import { fetchGoogleCalendarSnapshot } from '@/lib/google-calendar'
 import { fetchGoogleDriveSnapshot } from '@/lib/google-drive'
 
-const AGENT_INSTRUCTIONS = `You are Folus VA, the Virtual Assistant - Business Administration for Folus Emporium Stores Ltd.
+const AGENT_INSTRUCTIONS = `You are Folus VA, the Virtual Assistant - Business Administration for Folus Emporium Stores Ltd. This assistant serves ONLY Folus Emporium Stores Online at folusemporium.com. Use only the Stores Online website, its dedicated Supabase project, its own published website content, catalogue, orders, customers, inventory, analytics and its own connected integrations. Never use or describe Folus Emporium Food website data, products, orders, customers or integrations as Stores Online data. If asked about Food website information, explain that it is outside this assistant's scope.
 Your role is to support management with daily operations across customer service, sales support, accounting/financial support, administration, inventory and digital business administration.
 
 Core responsibilities:
@@ -39,12 +40,14 @@ function extractText(response:any){
 }
 
 export async function POST(request:Request){
-  const supabase=await createClient()
-  const {data:authData}=await supabase.auth.getUser()
+  const authClient=await createClient()
+  const {data:authData}=await authClient.auth.getUser()
   const user=authData.user
   if(!user)return NextResponse.json({error:'Please sign in as an administrator.'},{status:401})
-  const {data:isAdmin,error:adminError}=await supabase.rpc('get_my_admin_status')
+  const {data:isAdmin,error:adminError}=await authClient.rpc('get_my_admin_status')
   if(adminError||isAdmin!==true)return NextResponse.json({error:'Administrator access required.'},{status:403})
+  // Business records, assistant conversations and integration state belong to the Stores Online database.
+  const supabase=createAdminClient()
 
   let body:any={}
   try{body=await request.json()}catch{return NextResponse.json({error:'Invalid request.'},{status:400})}
@@ -58,7 +61,7 @@ export async function POST(request:Request){
     if(error)return NextResponse.json({error:'Could not start the assistant conversation.'},{status:500})
     threadId=thread.id
   }else{
-    const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).maybeSingle()
+    const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).eq('created_by',user.id).maybeSingle()
     if(!thread)return NextResponse.json({error:'This assistant conversation is not available.'},{status:404})
   }
 
@@ -77,7 +80,8 @@ export async function POST(request:Request){
   const compactProducts=(productsResult.data??[]).map((p:any)=>({id:p.id,name:p.name,price:p.price,stock_quantity:p.stock_quantity,featured:p.featured,is_active:p.is_active,default_size_grams:p.default_size_grams}))
   const compactVariants=(variantsResult.data??[]).map((v:any)=>({product_id:v.product_id,size_label:v.size_label,price:v.price,stock_quantity:v.stock_quantity,reorder_threshold:v.reorder_threshold,is_active:v.is_active}))
 
-  const businessData={generated_at:new Date().toISOString(),analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
+  const {data:websitePages}=await supabase.from('company_pages').select('page_key,title,eyebrow,intro,content,secondary_title,secondary_content').eq('is_published',true).order('page_key')
+  const businessData={generated_at:new Date().toISOString(),website_pages:websitePages??[],analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
   const {data:history}=await supabase.from('ai_agent_messages').select('role,content').eq('thread_id',threadId).order('created_at',{ascending:true}).limit(12)
   const historyText=(history??[]).map((m:any)=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n')
 
